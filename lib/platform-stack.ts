@@ -113,7 +113,7 @@ export class PlatformStack extends cdk.Stack {
     // it; @-mentions still ack-and-queue in <100ms).
     const verificationLambda = new nodejs.NodejsFunction(this, 'SlackVerificationLambda', {
       functionName: `tobot-agent-slack-verification-${props.stage}`,
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       entry: path.join(repoRoot, 'platform', 'slack', 'verification-lambda', 'index.ts'),
       handler: 'handler',
       timeout: Duration.seconds(8),
@@ -156,7 +156,7 @@ export class PlatformStack extends cdk.Stack {
     // --- Slack-Bridge Lambda ------------------------------------------
     this.slackBridgeLambda = new nodejs.NodejsFunction(this, 'SlackBridgeLambda', {
       functionName: `tobot-agent-slack-bridge-${props.stage}`,
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       entry: path.join(repoRoot, 'platform', 'slack', 'bridge-lambda', 'index.ts'),
       handler: 'handler',
       timeout: Duration.seconds(120),
@@ -183,7 +183,7 @@ export class PlatformStack extends cdk.Stack {
 
     this.webhookHandlerLambda = new nodejs.NodejsFunction(this, 'WebhookHandlerLambda', {
       functionName: `tobot-agent-webhook-handler-${props.stage}`,
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       entry: path.join(repoRoot, 'platform', 'webhook', 'handler-lambda', 'index.ts'),
       handler: 'handler',
       timeout: Duration.seconds(120),
